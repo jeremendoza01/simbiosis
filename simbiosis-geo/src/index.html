@@ -5,92 +5,78 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" href="images/logo-cropped.ico" />
-  <link rel="stylesheet" href="style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
     integrity="sha512-z3gLpd7yknf1YoNbCzqRKc4qyor8gaKU1qmn+CShxbuBusANI9QpRohGBreCFkKxLhei6S9CQXFEbbKuqLg0DA=="
     crossorigin="anonymous" referrerpolicy="no-referrer" />
-  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Bungee&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.12.1/css/all.css" crossorigin="anonymous">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700&family=Bungee&family=Orbitron&display=swap" rel="stylesheet">
   <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <link rel="stylesheet" href="style.css">
   <title>Simbiosis</title>
-
+</head>
 <body>
+  <a class="skip-link" href="#hero1">Saltar al contenido</a>
   <header>
 
     <div class="navbar">
       <div class="logo">
-        <a href="index.html"><img class="logo-bar" src="images/logo-original.jpg"></a>
-        <h3>Simbiosis</h3>
+        <a href="index.html" aria-label="Simbiosis, inicio"><img class="logo-bar" src="images/logo-original.jpg" alt="Logo de Simbiosis" width="60" height="60"></a>
+        <span class="logo-text">Simbiosis</span>
       </div>
 
-      <div class="nav-bar-links">
+      <nav class="nav-bar-links" aria-label="Principal">
         <ul class="links">
-          <li><a href="https://www.fundacion-canna.es/uso-medicinal-de-cannabis"
-              alt="Documentacion sobre Cannabis Medicinal" target="_blank">Documentación</a></li>
-          <li><a href="#hero1" alt="¿Que son los cannabinoides?">INFO</a></li>
-          <li><a href="#product_section" alt="Catálogo">Catálogo </a></li>
-          <li><a href="#info_section" alt="Contacto">Contacto </a></li>
-          <li><a href="#info_section" class="action-btn" alt="Contacto">Contacto</a></li>
+          <li><a href="https://www.fundacion-canna.es/uso-medicinal-de-cannabis" target="_blank" rel="noopener noreferrer">Documentación</a></li>
+          <li><a href="#hero1">Info</a></li>
+          <li><a href="#product_section">Catálogo</a></li>
+          <li><a href="#info_section">Contacto</a></li>
         </ul>
+      </nav>
 
-        <div class="toggle-btn">
-          <i class="fa-solid fa-bars"></i>
-        </div>
-      </div>
+      <button class="toggle-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="drop-menu">
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+      </button>
     </div>
 
-    <div class="drop-menu">
-      <li><a href="https://www.fundacion-canna.es/uso-medicinal-de-cannabis"
-          alt="Documentacion sobre Cannabis Medicinal" target="_blank">Documentación</a></li>
-      <!-- <li><a href="#hero1" alt="¿Que es el CBD?">cannabinoides</a></li>   -->
-      <li><a href="#hero1" alt="¿Que son los cannabinoides?">info</a></li>
-      <li><a href="#product_section" alt="Catálogo">Catálogo </a></li>
-      <li><a href="#info_section" class="action-btn" alt="Contacto">Contacto</a></li>
-    </div>
-
+    <nav class="drop-menu" id="drop-menu" aria-label="Menú móvil">
+      <ul>
+        <li><a href="https://www.fundacion-canna.es/uso-medicinal-de-cannabis" target="_blank" rel="noopener noreferrer">Documentación</a></li>
+        <li><a href="#hero1">Info</a></li>
+        <li><a href="#product_section">Catálogo</a></li>
+        <li><a href="#info_section" class="action-btn">Contacto</a></li>
+      </ul>
+    </nav>
 
     <section id="about-nosotros">
       <div class="container">
         <div class="container-texto">
-          <h2 style="--i:3">¡Somos <span class="color-acento">Simbiosis!</span></h2>
+          <h1 style="--i:3">¡Somos <span class="color-acento">Simbiosis!</span></h1>
           <div class="div-cultivadores">
             <p style="--i:3" data-aos="zoom-in-up">Cultivadores e investigadores apasionados del cannabis en sus
               distintas variedades de
-              fenotipos y genéticas. Productores artesanales de aceite medicinal y ungüentos de ámplio espectro para uso
-              terapéutico y paleativo del dolor.
+              fenotipos y genéticas. Productores artesanales de aceite medicinal y ungüentos de amplio espectro para uso
+              terapéutico y paliativo del dolor.
             </p>
           </div>
         </div>
 
 
         <div class="container-botones">
-          <form action="#product_section">
-            <button class="button-catalogo" role="button" alt="Catálogo">Catálogo</button>
-          </form>
-          <form action="#info_section">
-            <button class="button-contact" role="button" alt="Contacto">Contacto</button>
-          </form>
+          <a class="button-catalogo" href="#product_section">Catálogo</a>
+          <a class="button-contact" href="#info_section">Contacto</a>
         </div>
       </div>
     </section>
   </header>
-  </div>
 
+  <main>
 
   <section id="hero1">
     <div class="container">
       <div class="container-text">
         <div>
-          <h2 class="hero-h2" data-aos="fade-left" style="--i: 2;" alt="¿Qué son los cannabinoides?">¿Qué son los
+          <h2 class="hero-h2" data-aos="fade-left" style="--i: 2;">¿Qué son los
             cannabinoides?</h2>
           <p class="beneficios2" data-aos="fade-right" style="--i: 3;">
             Son compuestos químicos que se encuentran en la <b>planta del cannabis</b>. Son los responsables de los
@@ -101,13 +87,12 @@
             sistema endocannabinoide. Está involucrado en una amplia gama de procesos fisiológicos, como la
             <b>regulación del dolor, el apetito,
               el sueño y el estado de ánimo</b>.
-            <br>
+          </p>
         </div>
         <div>
           <h2 class="hero-h2" data-aos="fade-right" style="--i: 4;">¿Qué es el THC?</h2>
-          <br>
           <p class="beneficios2" style="--i: 4;" data-aos="fade-left">
-            El <b>Delta-9-Tetrahidrocannabinol (THC)</b> es el cannabinoidepsicoactivo responsable de la mayoría de los
+            El <b>Delta-9-Tetrahidrocannabinol (THC)</b> es el cannabinoide psicoactivo responsable de la mayoría de los
             efectos encontrados por el consumidor de <b>marihuana</b>.
             Produce <b>efectos cerebrales, mentales, el famoso high</b>. Sin THC, el cannabis no es
             psicoactivo.<br>
@@ -121,7 +106,6 @@
         </div>
         <div>
           <h2 class="hero-h2" style="--i: 5;" data-aos="fade-left">¿Qué es el CBD?</h2>
-          <br>
           <p class="beneficios2" style="--i: 5;" data-aos="fade-right">
             El <b>cannabidiol (CBD)</b> es un compuesto químico <b>no psicoactivo</b> que se encuentra en la planta de
             <b>cannabis</b>. Se trata de un compuesto natural <b>no psicoactivo</b>, con un potencial
@@ -138,11 +122,7 @@
           </p>
         </div>
 
-        <p data-aos="fade-right" class="documento" style="--i: 6">Has click en <a
-            href="https://www.fundacion-canna.es/cannabinoides" target="_blank"
-            alt="Documentacion sobre Cannabis Medicinal">éste enlace</a> para conocer mas!</p><br>
-        </p>
-
+        <p data-aos="fade-right" class="documento" style="--i: 6">Hacé clic en <a href="https://www.fundacion-canna.es/cannabinoides" target="_blank" rel="noopener noreferrer">este enlace</a> para conocer más.</p>
       </div>
     </div>
   </section>
@@ -151,14 +131,14 @@
   <section id="product_section">
     <div class="container">
       <div class="container-text" style="--i:1">
-        <h1 data-aos="fade-left">PRODUCTOS DESTACADOS</h1>
+        <h2 class="section-title" data-aos="fade-left">PRODUCTOS DESTACADOS</h2>
       </div>
       <!-- <h2 class="h2-aceites">ACEITES</h2> -->
       <div class="cartas">
 
-        <div class="carta" data-aos="zoom-in-up" loading=" lazy">
+        <div class="carta" data-aos="zoom-in-up">
           <div class="snip0016">
-            <i class="fa-solid fa-cannabis fa-5x"></i>
+            <i class="fa-solid fa-cannabis" aria-hidden="true"></i>
             <div class="texto-carta">
               <h2>Aceite extracto de cannabis sativa L. - <span style="color: rgba(8, 197, 8, 0.983);">(Ratio mayor de
                   THC)</span></h2>
@@ -168,9 +148,9 @@
           </div>
         </div>
 
-        <div class="carta" data-aos="zoom-in-up" loading="lazy">
+        <div class="carta" data-aos="zoom-in-up">
           <div class="snip0016">
-            <i class="fa-solid fa-cannabis"></i>
+            <i class="fa-solid fa-cannabis" aria-hidden="true"></i>
             <div class="texto-carta">
               <h2>Aceite extracto de cannabis sativa L. - <span style="color: rgba(8, 197, 8, 0.983);">(Ratio CBD/THC
                   23:1)</span></h2>
@@ -179,9 +159,9 @@
           </div>
         </div>
 
-        <div class="carta" data-aos="zoom-in-up" loading="lazy">
+        <div class="carta" data-aos="zoom-in-up">
           <div class="snip0016">
-            <i class="fa-solid fa-cannabis"></i>
+            <i class="fa-solid fa-cannabis" aria-hidden="true"></i>
             <div class="texto-carta">
               <h2>Ungüento extracto de cannabis sativa L. y Larrea divaricata -<span
                   style="color: rgba(8, 197, 8, 0.983);"> (Jarilla Hembra)</span></h2>
@@ -191,12 +171,12 @@
           </div>
         </div>
 
-        <div class="carta-semilla" data-aos="zoom-in-up" loading="lazy">
+        <div class="carta-semilla" data-aos="zoom-in-up">
           <div class="snip0016">
-            <i class="fa-solid fa-cannabis"></i>
+            <i class="fa-solid fa-cannabis" aria-hidden="true"></i>
             <div class="texto-carta">
               <h2>Semillas<span style="color: rgba(8, 197, 8, 0.983);"> Autoflorecientes - Feminizadas</span></h2>
-              <p>Catálogo geneticas <a href="images/variedades de semillas.jpg" target="_blank" alt="semillas">aquí</a>
+              <p>Catálogo de genéticas: <a href="images/variedades de semillas.jpg" target="_blank" rel="noopener noreferrer">ver variedades</a>
               </p>
             </div>
           </div>
@@ -205,10 +185,9 @@
       </div>
 
       <div id="outer">
-        <p class="p-info" data-aos="fade-left">Conocé más sobre estos
-          productos
-          <a href="https://ri.conicet.gov.ar/bitstream/handle/11336/8519/CONICET_Digital_Nro.11832.pdf?sequence=1&isAllowed=y#:~:text=%2D%20Ragonese%20(1984)%3A%20%E2%80%9C%20Es,sus%20hojas%20curan%20afecciones%20reum%C3%A1cas%E2%80%9D"
-            target="_blank" alt="Documentacion">aquí</a>
+        <p class="p-info" data-aos="fade-left">Conocé más sobre estos productos
+          <a aria-label="Documentación sobre estos productos (CONICET)" rel="noopener noreferrer" href="https://ri.conicet.gov.ar/bitstream/handle/11336/8519/CONICET_Digital_Nro.11832.pdf?sequence=1&isAllowed=y#:~:text=%2D%20Ragonese%20(1984)%3A%20%E2%80%9C%20Es,sus%20hojas%20curan%20afecciones%20reum%C3%A1cas%E2%80%9D"
+            target="_blank">aquí</a>
         </p>
       </div>
     </div>
@@ -218,15 +197,12 @@
 
   <section id="info_section">
     <div class="info_items">
-      <div class="item ">
+      <div class="item">
         <h2 style="--i:2" data-aos="zoom-in-down">Contactate con nosotros</h2>
         <div>
           <p style="--i:3" data-aos="zoom-out-left">Nos encantaría saber tu opinión, dejanos un mensaje con tu consulta
-            y
-            datos
-            de
-            contacto.</p>
-          <p style="--i:3" data-aos="zoom-out-left">Nosotros nos encargaremos de contactarte lo mas pronto posible.</p>
+            y datos de contacto.</p>
+          <p style="--i:3" data-aos="zoom-out-left">Nosotros nos encargaremos de contactarte lo más pronto posible.</p>
         </div>
       </div>
     </div>
@@ -236,36 +212,27 @@
         alt="Formulario">Documentación</button></form> -->
 
     <div class="item2">
-      <!-- <i class="fa-solid fa-square-phone"></i> -->
-      <p class="animate3" style="--i:3">
-      </p>
-      <!-- <i class="fa-regular fa-envelope"></i> -->
       <p data-aos="zoom-out-left" style="--i:3">
-        <!-- simbiosis-geo@gmail.com -->
         Asesoramiento y acompañamiento a todas sus consultas.
       </p>
     </div>
 
     <div class="div-redes">
-      <a href="https://www.facebook.com/" alt="Facebook" target="_blank" class="fa-brands fa-facebook-f"
+      <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="fa-brands fa-facebook-f"
         data-aos="zoom-in-right"></a>
-      <a href="https://www.instagram.com/simbiosis.geo/" alt="instagram" target="_blank" class="fa-brands fa-instagram"
+      <a href="https://www.instagram.com/simbiosis.geo/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="fa-brands fa-instagram"
         data-aos="zoom-in-left"></a>
-
-
     </div>
   </section>
-  <section id="footer-copy">
-    <p>
-      © 2024 | Simbiosis
-      </div>
-  </section>
+  </main>
+
+  <footer id="footer-copy">
+    <p>© 2024 | Simbiosis</p>
+  </footer>
 
 
   <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
   <script src="codigo.js"></script>
-  <script src="https://kit.fontawesome.com/c3f7507fc3.js" crossorigin="anonymous"></script>
-
   <script>
     AOS.init();
   </script>

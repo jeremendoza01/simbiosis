@@ -1,23 +1,21 @@
 const toggleBtn = document.querySelector(".toggle-btn");
-const toggleBtnIcon = document.querySelector(".toggle-btn i");
+const toggleBtnIcon = toggleBtn ? toggleBtn.querySelector("i") : null;
 const dropDownMenu = document.querySelector(".drop-menu");
-let sections = document.querySelectorAll("section");
 
-toggleBtn.onclick = function () {
-  dropDownMenu.classList.toggle("open");
-  const isOpen = dropDownMenu.classList.contains("open");
-  toggleBtnIcon.classList = isOpen ? "fa-solid fa-xmark" : "fa-solid fa-bars";
-};
+function setMenu(open) {
+  if (!toggleBtn || !dropDownMenu) return;
+  dropDownMenu.classList.toggle("open", open);
+  toggleBtn.setAttribute("aria-expanded", String(open));
+  toggleBtn.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
+  if (toggleBtnIcon) toggleBtnIcon.className = open ? "fa-solid fa-xmark" : "fa-solid fa-bars";
+}
 
-// window.onscroll = () => {
-//   sections.forEach((sec) => {
-//     let top = window.scrollY;
-//     let offset = sec.offsetTop - 4000;
-//     let height = sec.offsetHeight;
-//     if (top >= offset && top < offset + height) {
-//       // sec.classList.add("show-animate");
-//     } else {
-//       // sec.classList.remove("show-animate");
-//     }
-//   });
-// };
+if (toggleBtn && dropDownMenu) {
+  toggleBtn.addEventListener("click", () => setMenu(!dropDownMenu.classList.contains("open")));
+  // Cerrar al elegir un enlace, con Escape o al pasar a escritorio
+  dropDownMenu.addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && dropDownMenu.classList.contains("open")) { setMenu(false); toggleBtn.focus(); }
+  });
+  window.matchMedia("(min-width: 993px)").addEventListener("change", (e) => { if (e.matches) setMenu(false); });
+}
