@@ -2,240 +2,674 @@
 <html lang="es">
 
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" href="images/logo-cropped.ico" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simbiosis · Aceites de cannabis artesanales y semillas</title>
+  <meta name="description"
+    content="Cultivadores e investigadores del cannabis. Aceites de espectro completo THC y CBD, ungüentos y semillas autoflorecientes feminizadas, con asesoramiento personalizado.">
+  <meta name="theme-color" content="#0a0f0b">
+  <meta property="og:title" content="Simbiosis · Cannabis medicinal artesanal">
+  <meta property="og:description" content="Aceites THC y CBD de espectro completo, ungüentos y semillas. Cultivo propio.">
+  <meta property="og:image" content="images/logo-original.jpg">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="images/logo-cropped.ico">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Jaini&family=Jost:wght@400;500;600;700&family=Sometype+Mono:wght@400;600&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
     integrity="sha512-z3gLpd7yknf1YoNbCzqRKc4qyor8gaKU1qmn+CShxbuBusANI9QpRohGBreCFkKxLhei6S9CQXFEbbKuqLg0DA=="
-    crossorigin="anonymous" referrerpolicy="no-referrer" />
-  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700&family=Bungee&family=Orbitron&display=swap" rel="stylesheet">
-  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    crossorigin="anonymous" referrerpolicy="no-referrer">
   <link rel="stylesheet" href="style.css">
-  <title>Simbiosis</title>
+  <script>document.documentElement.classList.add("js");</script>
 </head>
+
 <body>
-  <a class="skip-link" href="#hero1">Saltar al contenido</a>
-  <header>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
 
-    <div class="navbar">
-      <div class="logo">
-        <a href="index.html" aria-label="Simbiosis, inicio"><img class="logo-bar" src="images/logo-original.jpg" alt="Logo de Simbiosis" width="60" height="60"></a>
-        <span class="logo-text">Simbiosis</span>
+  <!-- ===== Verificación de edad ===== -->
+  <dialog id="age-gate" class="age-gate" aria-labelledby="age-title" aria-describedby="age-desc">
+    <div class="age-gate__inner">
+      <img src="images/logo-original.jpg" alt="" width="80" height="80" class="age-gate__logo">
+      <p class="eyebrow"><i class="fa-solid fa-cannabis" aria-hidden="true"></i> 18+ solamente</p>
+      <h2 id="age-title">¿Sos mayor de 18 años?</h2>
+      <p id="age-desc">Este sitio contiene información sobre productos derivados del cannabis, destinada solo a
+        personas adultas.</p>
+      <div class="age-gate__actions">
+        <button type="button" class="btn btn--primary" data-age-ok>Sí, soy mayor</button>
+        <a class="btn btn--ghost" href="https://www.google.com">No, salir</a>
       </div>
+      <small>El uso medicinal del cannabis debe hacerse con acompañamiento profesional.</small>
+    </div>
+  </dialog>
 
-      <nav class="nav-bar-links" aria-label="Principal">
-        <ul class="links">
-          <li><a href="https://www.fundacion-canna.es/uso-medicinal-de-cannabis" target="_blank" rel="noopener noreferrer">Documentación</a></li>
-          <li><a href="#hero1">Info</a></li>
-          <li><a href="#product_section">Catálogo</a></li>
-          <li><a href="#info_section">Contacto</a></li>
+  <!-- ===== Header ===== -->
+  <header class="site-header" id="top">
+    <div class="site-header__bar container">
+      <a href="#top" class="brand" aria-label="Simbiosis, volver al inicio">
+        <img src="images/logo-original.jpg" alt="" width="48" height="48">
+        <span class="brand__name">Simbiosis</span>
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Principal">
+        <ul>
+          <li><a href="#info" class="nav-link">Info</a></li>
+          <li><a href="#productos" class="nav-link">Catálogo</a></li>
+          <li><a href="#como-comprar" class="nav-link">Cómo comprar</a></li>
+          <li><a href="#faq" class="nav-link">Preguntas</a></li>
+          <li><a href="#contacto" class="nav-link">Contacto</a></li>
         </ul>
+        <a href="#contacto" class="btn btn--primary btn--block main-nav__cta">
+          <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Hacer una consulta
+        </a>
       </nav>
 
-      <button class="toggle-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="drop-menu">
-        <i class="fa-solid fa-bars" aria-hidden="true"></i>
-      </button>
+      <div class="header-actions">
+        <button type="button" class="icon-btn" data-cart-open aria-controls="cart" aria-haspopup="dialog"
+          aria-label="Abrir mi consulta">
+          <i class="fa-solid fa-basket-shopping" aria-hidden="true"></i>
+          <span class="badge" data-cart-count hidden>0</span>
+        </button>
+        <button type="button" class="icon-btn menu-toggle" aria-controls="main-nav" aria-expanded="false"
+          aria-label="Abrir menú">
+          <i class="fa-solid fa-bars" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ===== Hero ===== -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero__content">
+        <p class="eyebrow" style="--d:0"><i class="fa-solid fa-cannabis" aria-hidden="true"></i> Cultivo propio ·
+          Elaboración artesanal</p>
+        <h1 id="hero-title" style="--d:1">¡Somos <span class="accent">Simbiosis!</span></h1>
+        <p class="hero__lead" style="--d:2">Cultivadores e investigadores apasionados del cannabis en sus distintas
+          variedades, fenotipos y genéticas. Elaboramos aceites medicinales y ungüentos de amplio espectro para uso
+          terapéutico y paliativo del dolor.</p>
+        <div class="hero__ctas" style="--d:3">
+          <a class="btn btn--primary btn--lg" href="#productos"><i class="fa-solid fa-leaf" aria-hidden="true"></i>
+            Ver catálogo</a>
+          <a class="btn btn--ghost btn--lg" href="#contacto">Hacer una consulta</a>
+        </div>
+        <ul class="hero__trust" style="--d:4">
+          <li><i class="fa-solid fa-seedling" aria-hidden="true"></i>Espectro completo</li>
+          <li><i class="fa-solid fa-hand-holding-heart" aria-hidden="true"></i>Asesoramiento personalizado</li>
+          <li><i class="fa-solid fa-flask" aria-hidden="true"></i>Producción artesanal</li>
+        </ul>
+      </div>
+      <a href="#nosotros" class="scroll-cue" aria-label="Bajar a la siguiente sección"><i
+          class="fa-solid fa-chevron-down" aria-hidden="true"></i></a>
+    </section>
+
+    <!-- ===== Ticker 420 ===== -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker__track">
+        <span>Cultivo consciente</span><i class="fa-solid fa-cannabis"></i>
+        <span>Espectro completo</span><i class="fa-solid fa-cannabis"></i>
+        <span>THC · CBD</span><i class="fa-solid fa-cannabis"></i>
+        <span>420 friendly</span><i class="fa-solid fa-cannabis"></i>
+        <span>Hecho a mano</span><i class="fa-solid fa-cannabis"></i>
+        <span>Cultivo consciente</span><i class="fa-solid fa-cannabis"></i>
+        <span>Espectro completo</span><i class="fa-solid fa-cannabis"></i>
+        <span>THC · CBD</span><i class="fa-solid fa-cannabis"></i>
+        <span>420 friendly</span><i class="fa-solid fa-cannabis"></i>
+        <span>Hecho a mano</span><i class="fa-solid fa-cannabis"></i>
+      </div>
     </div>
 
-    <nav class="drop-menu" id="drop-menu" aria-label="Menú móvil">
-      <ul>
-        <li><a href="https://www.fundacion-canna.es/uso-medicinal-de-cannabis" target="_blank" rel="noopener noreferrer">Documentación</a></li>
-        <li><a href="#hero1">Info</a></li>
-        <li><a href="#product_section">Catálogo</a></li>
-        <li><a href="#info_section" class="action-btn">Contacto</a></li>
-      </ul>
-    </nav>
-
-    <section id="about-nosotros">
-      <div class="container">
-        <div class="container-texto">
-          <h1 style="--i:3">¡Somos <span class="color-acento">Simbiosis!</span></h1>
-          <div class="div-cultivadores">
-            <p style="--i:3" data-aos="zoom-in-up">Cultivadores e investigadores apasionados del cannabis en sus
-              distintas variedades de
-              fenotipos y genéticas. Productores artesanales de aceite medicinal y ungüentos de amplio espectro para uso
-              terapéutico y paliativo del dolor.
-            </p>
-          </div>
+    <!-- ===== Nosotros ===== -->
+    <section class="section" id="nosotros" aria-labelledby="nosotros-title">
+      <div class="container about__grid">
+        <div class="about__media" data-reveal>
+          <img src="images/about.jpg" alt="Plantas de cannabis del cultivo de Simbiosis" loading="lazy"
+            decoding="async">
+          <span class="about__badge"><i class="fa-solid fa-leaf" aria-hidden="true"></i> 100% artesanal</span>
         </div>
-
-
-        <div class="container-botones">
-          <a class="button-catalogo" href="#product_section">Catálogo</a>
-          <a class="button-contact" href="#info_section">Contacto</a>
+        <div>
+          <div class="section-head section-head--left" data-reveal>
+            <p class="eyebrow">Por qué Simbiosis</p>
+            <h2 id="nosotros-title">De la semilla al gotero, todo pasa por nuestras manos</h2>
+            <p>Cuidamos cada etapa: elegimos genéticas, cultivamos sin apuro y extraemos con métodos artesanales para
+              conservar el espectro completo de la planta.</p>
+          </div>
+          <ul class="features">
+            <li class="feature" data-reveal style="--d:0">
+              <span class="feature__icon"><i class="fa-solid fa-seedling" aria-hidden="true"></i></span>
+              <h3>Cultivo propio</h3>
+              <p>Conocemos cada planta y su genética.</p>
+            </li>
+            <li class="feature" data-reveal style="--d:1">
+              <span class="feature__icon"><i class="fa-solid fa-droplet" aria-hidden="true"></i></span>
+              <h3>Espectro completo</h3>
+              <p>Cannabinoides y terpenos trabajando juntos.</p>
+            </li>
+            <li class="feature" data-reveal style="--d:2">
+              <span class="feature__icon"><i class="fa-solid fa-microscope" aria-hidden="true"></i></span>
+              <h3>Investigación</h3>
+              <p>Probamos, medimos y aprendemos todo el tiempo.</p>
+            </li>
+            <li class="feature" data-reveal style="--d:3">
+              <span class="feature__icon"><i class="fa-solid fa-comments" aria-hidden="true"></i></span>
+              <h3>Acompañamiento</h3>
+              <p>Te asesoramos antes, durante y después.</p>
+            </li>
+          </ul>
         </div>
       </div>
     </section>
-  </header>
 
-  <main>
-
-  <section id="hero1">
-    <div class="container">
-      <div class="container-text">
-        <div>
-          <h2 class="hero-h2" data-aos="fade-left" style="--i: 2;">¿Qué son los
-            cannabinoides?</h2>
-          <p class="beneficios2" data-aos="fade-right" style="--i: 3;">
-            Son compuestos químicos que se encuentran en la <b>planta del cannabis</b>. Son los responsables de los
-            <b>efectos psicoactivos y terapéuticos</b> de la marihuana.
-            También se encuentran en el cuerpo humano, éste <b>produce</b> sus propios <b>cannabinoides</b>, llamados
-            <b>endocannabinoides</b>. Los <b>fitocannabinoides</b>, (los que produce la planta) actúan sobre los
-            receptores del
-            sistema endocannabinoide. Está involucrado en una amplia gama de procesos fisiológicos, como la
-            <b>regulación del dolor, el apetito,
-              el sueño y el estado de ánimo</b>.
-          </p>
-        </div>
-        <div>
-          <h2 class="hero-h2" data-aos="fade-right" style="--i: 4;">¿Qué es el THC?</h2>
-          <p class="beneficios2" style="--i: 4;" data-aos="fade-left">
-            El <b>Delta-9-Tetrahidrocannabinol (THC)</b> es el cannabinoide psicoactivo responsable de la mayoría de los
-            efectos encontrados por el consumidor de <b>marihuana</b>.
-            Produce <b>efectos cerebrales, mentales, el famoso high</b>. Sin THC, el cannabis no es
-            psicoactivo.<br>
-            Mejora las funciones sensoriales como <b>la visión</b>, <b>el oído, la sensibilidad a los colores</b>,
-            asimismo modifica la <b>percepción espacio/tiempo</b>.
-            Produce un sentimiento de euforia potente, un<b> bienestar mental</b> y afina la mente
-            favoreciendo la<b> curiosidad</b> y la <b>creatividad</b>.
-            También es conocido por <b>aumentar el apetito</b>, al interferir con la <b>leptina</b>, una hormona
-            responsable de la sensación de <b>saciedad</b>.
-          </p>
-        </div>
-        <div>
-          <h2 class="hero-h2" style="--i: 5;" data-aos="fade-left">¿Qué es el CBD?</h2>
-          <p class="beneficios2" style="--i: 5;" data-aos="fade-right">
-            El <b>cannabidiol (CBD)</b> es un compuesto químico <b>no psicoactivo</b> que se encuentra en la planta de
-            <b>cannabis</b>. Se trata de un compuesto natural <b>no psicoactivo</b>, con un potencial
-            terapéutico
-            enorme.
-            El aceite de cannabis rico en <b>CBD</b> se usa como <b>complemento o suplemento alimenticio</b>, <b>remedio
-              tópico o tratamiento farmacológico</b> para el alivio del dolor crónico, se usa en <b>enfermedades
-              inflamatorias intestinales</b>, <b>la ansiedad</b>, <b>la depresión</b> o la gravedad y frecuencia de las
-            <b>convulsiones en epilepsias refractarias</b>.
-            Se emplea asimismo para tratar síntomas de <b>enfermedades neurológicas</b> o neuropsiquiátricas como la
-            <b>esclerosis múltiple</b>, el <b>alzhéimer, el párkinson o la esquizofrenia</b>.
-            <b>Junto con el THC</b>, ha demostrado <b>inducir la muerte de células cancerosas in vitro e in vivo</b> en
-            modelos animales, <b>inhibiendo la progresión del tumor</b>.
-          </p>
+    <!-- ===== Info: tabs ===== -->
+    <section class="section section--alt" id="info" aria-labelledby="info-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">Aprendé</p>
+          <h2 id="info-title">Conocé la planta</h2>
+          <p>Lo básico para entender qué hay en cada gota y elegir lo que mejor te sienta.</p>
         </div>
 
-        <p data-aos="fade-right" class="documento" style="--i: 6">Hacé clic en <a href="https://www.fundacion-canna.es/cannabinoides" target="_blank" rel="noopener noreferrer">este enlace</a> para conocer más.</p>
-      </div>
-    </div>
-  </section>
+        <div class="tabs" data-tabs data-reveal>
+          <div class="tabs__list" role="tablist" aria-label="Temas sobre cannabinoides">
+            <button type="button" class="tab" role="tab" id="tab-cann" aria-controls="panel-cann"
+              aria-selected="true"><i class="fa-solid fa-cannabis" aria-hidden="true"></i> Cannabinoides</button>
+            <button type="button" class="tab" role="tab" id="tab-thc" aria-controls="panel-thc" aria-selected="false"
+              tabindex="-1" data-tone="thc">THC</button>
+            <button type="button" class="tab" role="tab" id="tab-cbd" aria-controls="panel-cbd" aria-selected="false"
+              tabindex="-1" data-tone="cbd">CBD</button>
+          </div>
 
+          <div class="tabs__panel" role="tabpanel" id="panel-cann" aria-labelledby="tab-cann" tabindex="0">
+            <div class="panel-grid">
+              <div>
+                <h3>¿Qué son los cannabinoides?</h3>
+                <p>Son compuestos químicos que se encuentran en la <strong>planta de cannabis</strong> y son los
+                  responsables de sus <strong>efectos psicoactivos y terapéuticos</strong>.</p>
+                <p>Nuestro cuerpo también produce los suyos, los <strong>endocannabinoides</strong>. Los
+                  <strong>fitocannabinoides</strong> (los de la planta) actúan sobre los receptores del sistema
+                  endocannabinoide, involucrado en la <strong>regulación del dolor, el apetito, el sueño y el estado de
+                    ánimo</strong>.
+                </p>
+              </div>
+              <ul class="facts">
+                <li><i class="fa-solid fa-leaf" aria-hidden="true"></i><span><strong>Fitocannabinoides:</strong> los
+                    produce la planta.</span></li>
+                <li><i class="fa-solid fa-brain" aria-hidden="true"></i><span><strong>Endocannabinoides:</strong> los
+                    produce tu cuerpo.</span></li>
+                <li><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i><span>Regulan dolor, apetito, sueño
+                    y ánimo.</span></li>
+              </ul>
+            </div>
+          </div>
 
-  <section id="product_section">
-    <div class="container">
-      <div class="container-text" style="--i:1">
-        <h2 class="section-title" data-aos="fade-left">PRODUCTOS DESTACADOS</h2>
-      </div>
-      <!-- <h2 class="h2-aceites">ACEITES</h2> -->
-      <div class="cartas">
+          <div class="tabs__panel" role="tabpanel" id="panel-thc" aria-labelledby="tab-thc" tabindex="0" hidden>
+            <div class="panel-grid">
+              <div>
+                <h3>¿Qué es el THC?</h3>
+                <p>El <strong>Delta-9-tetrahidrocannabinol (THC)</strong> es el cannabinoide psicoactivo responsable
+                  de la mayoría de los efectos de la marihuana: el famoso <strong>high</strong>. Sin THC, el cannabis
+                  no es psicoactivo.</p>
+                <p>Potencia funciones sensoriales como <strong>la visión, el oído y la sensibilidad a los
+                    colores</strong>, modifica la percepción del espacio y el tiempo, genera euforia y
+                  <strong>bienestar mental</strong>, y favorece la curiosidad y la creatividad. También
+                  <strong>aumenta el apetito</strong> al interferir con la leptina, la hormona de la saciedad.
+                </p>
+              </div>
+              <ul class="facts facts--thc">
+                <li><i class="fa-solid fa-bolt" aria-hidden="true"></i><span>Psicoactivo</span></li>
+                <li><i class="fa-solid fa-utensils" aria-hidden="true"></i><span>Estimula el apetito</span></li>
+                <li><i class="fa-solid fa-palette" aria-hidden="true"></i><span>Bienestar y creatividad</span></li>
+              </ul>
+            </div>
+          </div>
 
-        <div class="carta" data-aos="zoom-in-up">
-          <div class="snip0016">
-            <i class="fa-solid fa-cannabis" aria-hidden="true"></i>
-            <div class="texto-carta">
-              <h2>Aceite extracto de cannabis sativa L. - <span style="color: rgba(8, 197, 8, 0.983);">(Ratio mayor de
-                  THC)</span></h2>
-              <p>Gotero de 60ml con 500mg de resina pura. Solución oral, Quimitipo 1 (Ratio mayor de THC). Espectro
-                completo.</p>
+          <div class="tabs__panel" role="tabpanel" id="panel-cbd" aria-labelledby="tab-cbd" tabindex="0" hidden>
+            <div class="panel-grid">
+              <div>
+                <h3>¿Qué es el CBD?</h3>
+                <p>El <strong>cannabidiol (CBD)</strong> es un compuesto natural <strong>no psicoactivo</strong> con un
+                  enorme potencial terapéutico. El aceite rico en CBD se usa como complemento, remedio tópico o
+                  tratamiento para el <strong>dolor crónico</strong>, enfermedades inflamatorias intestinales, la
+                  <strong>ansiedad</strong>, la depresión y las convulsiones en epilepsias refractarias.
+                </p>
+                <p>También se emplea para tratar síntomas de enfermedades neurológicas como la esclerosis múltiple, el
+                  alzhéimer o el párkinson. Junto con el THC, se investiga su capacidad para frenar la progresión
+                  tumoral en estudios de laboratorio.</p>
+              </div>
+              <ul class="facts facts--cbd">
+                <li><i class="fa-solid fa-face-smile" aria-hidden="true"></i><span>No psicoactivo</span></li>
+                <li><i class="fa-solid fa-hand-holding-medical" aria-hidden="true"></i><span>Dolor e
+                    inflamación</span></li>
+                <li><i class="fa-solid fa-moon" aria-hidden="true"></i><span>Ansiedad y descanso</span></li>
+              </ul>
             </div>
           </div>
         </div>
 
-        <div class="carta" data-aos="zoom-in-up">
-          <div class="snip0016">
-            <i class="fa-solid fa-cannabis" aria-hidden="true"></i>
-            <div class="texto-carta">
-              <h2>Aceite extracto de cannabis sativa L. - <span style="color: rgba(8, 197, 8, 0.983);">(Ratio CBD/THC
-                  23:1)</span></h2>
-              <p>Gotero de 60ml con 500mg de resina pura. Solución oral, Quimiotipo 3.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="carta" data-aos="zoom-in-up">
-          <div class="snip0016">
-            <i class="fa-solid fa-cannabis" aria-hidden="true"></i>
-            <div class="texto-carta">
-              <h2>Ungüento extracto de cannabis sativa L. y Larrea divaricata -<span
-                  style="color: rgba(8, 197, 8, 0.983);"> (Jarilla Hembra)</span></h2>
-              <p>Ungüento 30ml. Solución topica. Antiinflamatorio y antirreumatico (dolores musculares y de
-                articulaciones).</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="carta-semilla" data-aos="zoom-in-up">
-          <div class="snip0016">
-            <i class="fa-solid fa-cannabis" aria-hidden="true"></i>
-            <div class="texto-carta">
-              <h2>Semillas<span style="color: rgba(8, 197, 8, 0.983);"> Autoflorecientes - Feminizadas</span></h2>
-              <p>Catálogo de genéticas: <a href="images/variedades de semillas.jpg" target="_blank" rel="noopener noreferrer">ver variedades</a>
-              </p>
-            </div>
-          </div>
-        </div>
-
-      </div>
-
-      <div id="outer">
-        <p class="p-info" data-aos="fade-left">Conocé más sobre estos productos
-          <a aria-label="Documentación sobre estos productos (CONICET)" rel="noopener noreferrer" href="https://ri.conicet.gov.ar/bitstream/handle/11336/8519/CONICET_Digital_Nro.11832.pdf?sequence=1&isAllowed=y#:~:text=%2D%20Ragonese%20(1984)%3A%20%E2%80%9C%20Es,sus%20hojas%20curan%20afecciones%20reum%C3%A1cas%E2%80%9D"
-            target="_blank">aquí</a>
+        <p class="info__more">¿Querés profundizar? Leé más en la
+          <a class="link" href="https://www.fundacion-canna.es/cannabinoides" target="_blank"
+            rel="noopener noreferrer">Fundación CANNA <i class="fa-solid fa-arrow-up-right-from-square"
+              aria-hidden="true"></i><span class="sr-only"> (abre en otra pestaña)</span></a>
         </p>
       </div>
-    </div>
+    </section>
 
-  </section>
+    <!-- ===== Productos ===== -->
+    <section class="section products" id="productos" aria-labelledby="productos-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">Catálogo</p>
+          <h2 id="productos-title">Productos destacados</h2>
+          <p>Agregá lo que te interesa a <strong>tu consulta</strong> y envianosla por WhatsApp: te respondemos con
+            precio, disponibilidad y asesoramiento.</p>
+        </div>
 
+        <div class="filters" role="group" aria-label="Filtrar productos">
+          <button type="button" class="chip" data-filter="all" aria-pressed="true">Todos <span
+              class="chip__count"></span></button>
+          <button type="button" class="chip" data-filter="aceite" aria-pressed="false"><i class="fa-solid fa-droplet"
+              aria-hidden="true"></i> Aceites <span class="chip__count"></span></button>
+          <button type="button" class="chip" data-filter="topico" aria-pressed="false"><i
+              class="fa-solid fa-hand-sparkles" aria-hidden="true"></i> Tópicos <span
+              class="chip__count"></span></button>
+          <button type="button" class="chip" data-filter="semillas" aria-pressed="false"><i
+              class="fa-solid fa-seedling" aria-hidden="true"></i> Semillas <span class="chip__count"></span></button>
+        </div>
+        <p class="sr-only" id="filter-status" aria-live="polite"></p>
 
-  <section id="info_section">
-    <div class="info_items">
-      <div class="item">
-        <h2 style="--i:2" data-aos="zoom-in-down">Contactate con nosotros</h2>
-        <div>
-          <p style="--i:3" data-aos="zoom-out-left">Nos encantaría saber tu opinión, dejanos un mensaje con tu consulta
-            y datos de contacto.</p>
-          <p style="--i:3" data-aos="zoom-out-left">Nosotros nos encargaremos de contactarte lo más pronto posible.</p>
+        <ul class="product-grid">
+          <li class="product" data-category="aceite" data-reveal style="--d:0">
+            <article class="product-card">
+              <div class="product-card__media">
+                <img src="images/aceitethccbd.jpg" alt="Gotero de aceite de cannabis con predominio de THC"
+                  loading="lazy" decoding="async">
+                <span class="tag tag--thc">THC</span>
+              </div>
+              <div class="product-card__body">
+                <p class="kicker">Aceite · Quimiotipo 1</p>
+                <h3>Aceite de cannabis sativa L.</h3>
+                <p class="ratio">Ratio mayor de THC</p>
+                <div class="meter" role="img" aria-label="Perfil: THC alto, CBD bajo">
+                  <div class="meter__row"><span>THC</span><span class="meter__bar"><span
+                        style="--v:85%;--c:var(--thc)"></span></span></div>
+                  <div class="meter__row"><span>CBD</span><span class="meter__bar"><span
+                        style="--v:20%;--c:var(--cbd)"></span></span></div>
+                </div>
+                <ul class="specs">
+                  <li><i class="fa-solid fa-eye-dropper" aria-hidden="true"></i>Gotero 60 ml</li>
+                  <li><i class="fa-solid fa-flask" aria-hidden="true"></i>500 mg de resina</li>
+                  <li><i class="fa-solid fa-spa" aria-hidden="true"></i>Espectro completo</li>
+                </ul>
+                <p class="product-card__desc">Solución oral de extracto de resina pura, con predominio de THC.</p>
+                <div class="product-card__actions">
+                  <button type="button" class="btn btn--primary btn--block" data-add data-id="aceite-thc"
+                    data-name="Aceite THC · Quimiotipo 1 (60 ml)" data-img="images/aceitethccbd.jpg"
+                    aria-pressed="false">
+                    <i class="fa-solid fa-plus" aria-hidden="true"></i><span>Agregar a mi consulta</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+          </li>
+
+          <li class="product" data-category="aceite" data-reveal style="--d:1">
+            <article class="product-card">
+              <div class="product-card__media">
+                <img src="images/aceitecbd.jpg" alt="Gotero de aceite de cannabis con predominio de CBD"
+                  loading="lazy" decoding="async">
+                <span class="tag tag--cbd">CBD 23:1</span>
+              </div>
+              <div class="product-card__body">
+                <p class="kicker">Aceite · Quimiotipo 3</p>
+                <h3>Aceite de cannabis sativa L.</h3>
+                <p class="ratio ratio--cbd">Ratio CBD/THC 23:1</p>
+                <div class="meter" role="img" aria-label="Perfil: CBD alto, THC muy bajo">
+                  <div class="meter__row"><span>THC</span><span class="meter__bar"><span
+                        style="--v:6%;--c:var(--thc)"></span></span></div>
+                  <div class="meter__row"><span>CBD</span><span class="meter__bar"><span
+                        style="--v:92%;--c:var(--cbd)"></span></span></div>
+                </div>
+                <ul class="specs">
+                  <li><i class="fa-solid fa-eye-dropper" aria-hidden="true"></i>Gotero 60 ml</li>
+                  <li><i class="fa-solid fa-flask" aria-hidden="true"></i>500 mg de resina</li>
+                  <li><i class="fa-solid fa-face-smile" aria-hidden="true"></i>Casi sin efecto psicoactivo</li>
+                </ul>
+                <p class="product-card__desc">Solución oral de extracto de resina pura, con predominio de CBD.</p>
+                <div class="product-card__actions">
+                  <button type="button" class="btn btn--primary btn--block" data-add data-id="aceite-cbd"
+                    data-name="Aceite CBD 23:1 · Quimiotipo 3 (60 ml)" data-img="images/aceitecbd.jpg"
+                    aria-pressed="false">
+                    <i class="fa-solid fa-plus" aria-hidden="true"></i><span>Agregar a mi consulta</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+          </li>
+
+          <li class="product" data-category="topico" data-reveal style="--d:2">
+            <article class="product-card">
+              <div class="product-card__media">
+                <img src="images/unguento.jpg" alt="Pote de ungüento de cannabis y jarilla" loading="lazy"
+                  decoding="async">
+                <span class="tag tag--topico">Tópico</span>
+              </div>
+              <div class="product-card__body">
+                <p class="kicker">Ungüento · Uso tópico</p>
+                <h3>Ungüento de cannabis y jarilla hembra</h3>
+                <p class="ratio">Cannabis sativa L. + Larrea divaricata</p>
+                <ul class="specs">
+                  <li><i class="fa-solid fa-jar" aria-hidden="true"></i>Pote 30 ml</li>
+                  <li><i class="fa-solid fa-hand-dots" aria-hidden="true"></i>Aplicación local</li>
+                  <li><i class="fa-solid fa-fire-flame-curved" aria-hidden="true"></i>Antiinflamatorio</li>
+                </ul>
+                <p class="product-card__desc">Antiinflamatorio y antirreumático, pensado para dolores musculares y de
+                  articulaciones. <a class="link"
+                    href="https://ri.conicet.gov.ar/bitstream/handle/11336/8519/CONICET_Digital_Nro.11832.pdf?sequence=1&amp;isAllowed=y"
+                    target="_blank" rel="noopener noreferrer">Info sobre la jarilla (CONICET)<span class="sr-only">,
+                      abre en otra pestaña</span></a></p>
+                <div class="product-card__actions">
+                  <button type="button" class="btn btn--primary btn--block" data-add data-id="unguento"
+                    data-name="Ungüento cannabis + jarilla (30 ml)" data-img="images/unguento.jpg"
+                    aria-pressed="false">
+                    <i class="fa-solid fa-plus" aria-hidden="true"></i><span>Agregar a mi consulta</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+          </li>
+
+          <li class="product" data-category="semillas" data-reveal style="--d:3">
+            <article class="product-card">
+              <div class="product-card__media">
+                <img src="images/semillas.jpg" alt="Semillas de cannabis" loading="lazy" decoding="async">
+                <span class="tag tag--seed">Semillas</span>
+              </div>
+              <div class="product-card__body">
+                <p class="kicker">Semillas · Genéticas seleccionadas</p>
+                <h3>Semillas autoflorecientes feminizadas</h3>
+                <p class="ratio">Ideales para empezar a cultivar</p>
+                <ul class="specs">
+                  <li><i class="fa-solid fa-clock" aria-hidden="true"></i>Autoflorecientes</li>
+                  <li><i class="fa-solid fa-venus" aria-hidden="true"></i>Feminizadas</li>
+                  <li><i class="fa-solid fa-dna" aria-hidden="true"></i>Varias genéticas</li>
+                </ul>
+                <p class="product-card__desc">Mirá las genéticas disponibles y te ayudamos a elegir según tu espacio y
+                  experiencia.</p>
+                <div class="product-card__actions">
+                  <button type="button" class="btn btn--ghost btn--block" data-lightbox="images/variedades de semillas.jpg"
+                    data-alt="Catálogo de variedades de semillas disponibles" data-caption="Genéticas disponibles">
+                    <i class="fa-solid fa-images" aria-hidden="true"></i> Ver genéticas
+                  </button>
+                  <button type="button" class="btn btn--primary btn--block" data-add data-id="semillas"
+                    data-name="Semillas autoflorecientes feminizadas" data-img="images/semillas.jpg"
+                    aria-pressed="false">
+                    <i class="fa-solid fa-plus" aria-hidden="true"></i><span>Agregar a mi consulta</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+          </li>
+        </ul>
+
+        <p class="notice" data-reveal>
+          <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+          <span>Nuestros productos acompañan, pero no reemplazan, la consulta médica. Te recomendamos empezar con dosis
+            bajas e ir ajustando con guía profesional.</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- ===== Cómo comprar ===== -->
+    <section class="section section--alt" id="como-comprar" aria-labelledby="pasos-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">Fácil y sin vueltas</p>
+          <h2 id="pasos-title">Cómo hacer tu pedido</h2>
+        </div>
+        <ol class="steps">
+          <li class="step" data-reveal style="--d:0">
+            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+            <h3>Explorá</h3>
+            <p>Mirá el catálogo y leé sobre THC y CBD para saber qué buscás.</p>
+          </li>
+          <li class="step" data-reveal style="--d:1">
+            <i class="fa-solid fa-basket-shopping" aria-hidden="true"></i>
+            <h3>Armá tu consulta</h3>
+            <p>Tocá «Agregar a mi consulta» en los productos que te interesan.</p>
+          </li>
+          <li class="step" data-reveal style="--d:2">
+            <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+            <h3>Envianos el mensaje</h3>
+            <p>Con un clic, tu lista llega a nuestro WhatsApp lista para responder.</p>
+          </li>
+          <li class="step" data-reveal style="--d:3">
+            <i class="fa-solid fa-handshake" aria-hidden="true"></i>
+            <h3>Te asesoramos</h3>
+            <p>Resolvemos tus dudas y coordinamos la entrega en tu zona.</p>
+          </li>
+        </ol>
+        <div class="center" data-reveal>
+          <button type="button" class="btn btn--primary btn--lg" data-cart-open aria-controls="cart"
+            aria-haspopup="dialog">
+            <i class="fa-solid fa-basket-shopping" aria-hidden="true"></i> Ver mi consulta
+            <span class="badge badge--inline" data-cart-count hidden>0</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FAQ ===== -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">Dudas frecuentes</p>
+          <h2 id="faq-title">Preguntas frecuentes</h2>
+        </div>
+        <div class="faq">
+          <details data-reveal>
+            <summary>¿Qué aceite me conviene, THC o CBD?</summary>
+            <div class="faq__body">
+              <p>Depende de lo que busques. El <strong>CBD</strong> no es psicoactivo y suele elegirse para la
+                ansiedad, la inflamación y el uso diurno. El <strong>THC</strong> se suele usar para el dolor intenso,
+                el descanso y el apetito. Escribinos y te ayudamos a elegir. <a class="link" href="#info">Ver
+                  diferencias</a></p>
+            </div>
+          </details>
+          <details data-reveal>
+            <summary>¿Cómo se usa el aceite?</summary>
+            <div class="faq__body">
+              <p>Se aplica debajo de la lengua (vía sublingual). Lo ideal es empezar con 1 o 2 gotas e ir subiendo de
+                a poco según cómo te sientas, siempre con guía profesional.</p>
+            </div>
+          </details>
+          <details data-reveal>
+            <summary>¿Necesito receta o REPROCANN?</summary>
+            <div class="faq__body">
+              <p>En Argentina, el uso medicinal del cannabis está regulado por la Ley 27.350. Te recomendamos contar
+                con acompañamiento médico y con tu inscripción en REPROCANN. Si tenés dudas sobre el trámite, te
+                orientamos.</p>
+            </div>
+          </details>
+          <details data-reveal>
+            <summary>¿Cómo son las semillas?</summary>
+            <div class="faq__body">
+              <p>Son <strong>autoflorecientes y feminizadas</strong>: florecen solas, sin depender de las horas de luz,
+                y casi todas dan plantas hembra. Ideales para principiantes y espacios chicos.</p>
+            </div>
+          </details>
+          <details data-reveal>
+            <summary>¿Cómo hago un pedido y cómo me llega?</summary>
+            <div class="faq__body">
+              <p>Armá tu lista con «Agregar a mi consulta» y enviala por WhatsApp. Te respondemos con precios,
+                disponibilidad y opciones de entrega para tu zona.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Contacto ===== -->
+    <section class="section contact" id="contacto" aria-labelledby="contacto-title">
+      <div class="container contact__grid">
+        <div class="contact__info" data-reveal>
+          <div class="section-head section-head--left">
+            <p class="eyebrow">Contacto</p>
+            <h2 id="contacto-title">Contactate con nosotros</h2>
+            <p>Nos encantaría saber tu opinión. Dejanos tu consulta y te respondemos lo antes posible. Asesoramos y
+              acompañamos cada caso.</p>
+          </div>
+          <ul class="contact-list">
+            <li>
+              <a href="#" data-wa target="_blank" rel="noopener noreferrer">
+                <span class="contact-list__icon"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></span>
+                <span><strong>WhatsApp</strong><small>Respuesta rápida</small></span>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.instagram.com/simbiosis.geo/" target="_blank" rel="noopener noreferrer">
+                <span class="contact-list__icon"><i class="fa-brands fa-instagram" aria-hidden="true"></i></span>
+                <span><strong>@simbiosis.geo</strong><small>Seguinos en Instagram</small></span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <form class="form" id="contact-form" novalidate data-reveal>
+          <h3 class="form__title">Escribinos</h3>
+          <div class="field">
+            <label for="f-nombre">Nombre <span class="req" aria-hidden="true">*</span></label>
+            <input class="input" id="f-nombre" name="nombre" type="text" autocomplete="name" required
+              placeholder="¿Cómo te llamás?" aria-describedby="err-nombre">
+            <p class="field__error" id="err-nombre"><i class="fa-solid fa-circle-exclamation"
+                aria-hidden="true"></i><span></span></p>
+          </div>
+          <div class="field">
+            <label for="f-motivo">Motivo <span class="req" aria-hidden="true">*</span></label>
+            <select class="input" id="f-motivo" name="motivo" required aria-describedby="err-motivo">
+              <option value="">Elegí una opción</option>
+              <option>Consulta sobre aceites</option>
+              <option>Consulta sobre el ungüento</option>
+              <option>Consulta sobre semillas</option>
+              <option>Quiero asesoramiento</option>
+              <option>Otro</option>
+            </select>
+            <p class="field__error" id="err-motivo"><i class="fa-solid fa-circle-exclamation"
+                aria-hidden="true"></i><span></span></p>
+          </div>
+          <div class="field">
+            <label for="f-mensaje">Mensaje <span class="req" aria-hidden="true">*</span></label>
+            <textarea class="input" id="f-mensaje" name="mensaje" required maxlength="600"
+              placeholder="Contanos qué necesitás…" aria-describedby="err-mensaje hint-mensaje"></textarea>
+            <div class="field__meta">
+              <p class="field__error" id="err-mensaje"><i class="fa-solid fa-circle-exclamation"
+                  aria-hidden="true"></i><span></span></p>
+              <p class="field__hint" id="hint-mensaje"><span data-counter>0</span>/600</p>
+            </div>
+          </div>
+          <label class="check" hidden>
+            <input type="checkbox" name="incluir" checked data-include-cart>
+            <span>Incluir los productos de mi consulta (<span data-cart-count-text>0</span>)</span>
+          </label>
+          <button class="btn btn--primary btn--lg btn--block" type="submit">
+            <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Enviar por WhatsApp
+          </button>
+          <p class="form__status" id="form-status" role="status" aria-live="polite"></p>
+          <p class="form__note">Se abrirá WhatsApp con tu mensaje listo para enviar.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="site-footer">
+    <div class="container footer__grid">
+      <div>
+        <a href="#top" class="brand">
+          <img src="images/logo-original.jpg" alt="" width="44" height="44" loading="lazy">
+          <span class="brand__name">Simbiosis</span>
+        </a>
+        <p class="footer__tagline">Cannabis medicinal artesanal. Cultivo consciente, de la semilla al gotero.</p>
+      </div>
+      <nav aria-label="Secciones">
+        <h2 class="footer__title">Secciones</h2>
+        <ul class="footer__links">
+          <li><a href="#info">Info</a></li>
+          <li><a href="#productos">Catálogo</a></li>
+          <li><a href="#como-comprar">Cómo comprar</a></li>
+          <li><a href="#faq">Preguntas frecuentes</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2 class="footer__title">Recursos</h2>
+        <ul class="footer__links">
+          <li><a href="https://www.fundacion-canna.es/uso-medicinal-de-cannabis" target="_blank"
+              rel="noopener noreferrer">Uso medicinal del cannabis</a></li>
+          <li><a href="https://www.argentina.gob.ar/salud/cannabis-medicinal" target="_blank"
+              rel="noopener noreferrer">Cannabis medicinal (Gob. AR)</a></li>
+        </ul>
+        <div class="socials">
+          <a href="https://www.instagram.com/simbiosis.geo/" target="_blank" rel="noopener noreferrer"
+            aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+          <a href="#" data-wa target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i
+              class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>
         </div>
       </div>
     </div>
-
-
-    <!-- <form action="images/diplomatura.jpeg" target="_blank" style="--i:2" class="form-button"><button class="button-81" role="button"
-        alt="Formulario">Documentación</button></form> -->
-
-    <div class="item2">
-      <p data-aos="zoom-out-left" style="--i:3">
-        Asesoramiento y acompañamiento a todas sus consultas.
+    <div class="container footer__legal">
+      <p>La información de este sitio es orientativa y no reemplaza la consulta médica. Solo para mayores de 18 años.
       </p>
+      <p>© <span data-year>2025</span> Simbiosis</p>
     </div>
-
-    <div class="div-redes">
-      <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="fa-brands fa-facebook-f"
-        data-aos="zoom-in-right"></a>
-      <a href="https://www.instagram.com/simbiosis.geo/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="fa-brands fa-instagram"
-        data-aos="zoom-in-left"></a>
-    </div>
-  </section>
-  </main>
-
-  <footer id="footer-copy">
-    <p>© 2024 | Simbiosis</p>
   </footer>
 
+  <!-- ===== Flotantes ===== -->
+  <a href="#" class="fab" data-wa target="_blank" rel="noopener noreferrer" aria-label="Escribinos por WhatsApp">
+    <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+  </a>
+  <a href="#top" class="icon-btn to-top" aria-label="Volver arriba"><i class="fa-solid fa-arrow-up"
+      aria-hidden="true"></i></a>
 
-  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <!-- ===== Drawer: mi consulta ===== -->
+  <dialog class="drawer" id="cart" aria-labelledby="cart-title">
+    <div class="drawer__head">
+      <h2 id="cart-title"><i class="fa-solid fa-basket-shopping" aria-hidden="true"></i> Mi consulta</h2>
+      <button type="button" class="icon-btn" data-close aria-label="Cerrar"><i class="fa-solid fa-xmark"
+          aria-hidden="true"></i></button>
+    </div>
+    <div class="drawer__body">
+      <p class="drawer__hint"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> No es una compra: armá tu
+        lista y envianosla para recibir precio y asesoramiento.</p>
+      <ul class="cart-list" data-cart-list></ul>
+      <div class="cart-empty" data-cart-empty>
+        <i class="fa-solid fa-cannabis" aria-hidden="true"></i>
+        <p>Todavía no agregaste productos.</p>
+        <a href="#productos" class="btn btn--ghost" data-close>Ver catálogo</a>
+      </div>
+    </div>
+    <div class="drawer__foot" data-cart-foot hidden>
+      <button type="button" class="btn btn--primary btn--lg btn--block" data-cart-send>
+        <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Enviar consulta por WhatsApp
+      </button>
+      <button type="button" class="btn btn--text" data-cart-clear>Vaciar lista</button>
+    </div>
+  </dialog>
+
+  <!-- ===== Lightbox ===== -->
+  <dialog class="lightbox" id="lightbox" aria-label="Imagen ampliada">
+    <button type="button" class="icon-btn lightbox__close" data-close aria-label="Cerrar imagen"><i
+        class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+    <figure>
+      <img src="" alt="">
+      <figcaption></figcaption>
+    </figure>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
   <script src="codigo.js"></script>
-  <script>
-    AOS.init();
-  </script>
 </body>
 
 </html>
