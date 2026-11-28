@@ -1,5 +1,7 @@
 {
-  "dependencies": {
-    "aos": "^2.3.4"
+  "name": "simbiosis",
+  "private": true,
+  "engines": {
+    "node": "26.x"
   }
 }
